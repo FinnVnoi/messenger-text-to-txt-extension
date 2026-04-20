@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Messenger Text to TXT",
+  "version": "0.1.0",
+  "description": "Convert long pasted Messenger text into a .txt attachment.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.messenger.com/*",
+    "https://messenger.com/*",
+    "https://www.facebook.com/*",
+    "https://facebook.com/*"
+  ],
+  "action": {
+    "default_title": "Messenger Text to TXT",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.messenger.com/*",
+        "https://messenger.com/*",
+        "https://www.facebook.com/*",
+        "https://facebook.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
